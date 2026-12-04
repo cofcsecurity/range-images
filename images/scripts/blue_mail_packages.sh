@@ -10,6 +10,9 @@
 set -e
 export DEBIAN_FRONTEND=noninteractive
 
+# cloud-init writes the apt sources on first boot; wait for it
+cloud-init status --wait >/dev/null 2>&1 || true
+
 echo "Installing mail server packages..."
 echo "postfix postfix/main_mailer_type select Internet Site" | sudo debconf-set-selections
 echo "postfix postfix/mailname string mail.range.internal" | sudo debconf-set-selections
