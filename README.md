@@ -38,7 +38,7 @@ at build time.
 | Box | AMI name | Template | Baked in |
 | --- | -------- | -------- | -------- |
 | dns | blue-debian-dnsmasq | `blue-debian-dnsmasq.pkr.hcl` | dnsmasq, rsyslog |
-| web | blue-ubuntu-django | `blue-ubuntu-django.pkr.hcl` | nginx, gunicorn, Flask, PyMySQL, PyMongo, rsyslog |
+| web | blue-ubuntu-django | `blue-ubuntu-django.pkr.hcl` | nginx, gunicorn, Flask, PyMySQL, PyMongo, Playwright with Chromium, rsyslog |
 | mysql | blue-centOS-mysql | `blue-centos-mysql.pkr.hcl` | MySQL |
 | samba | blue-centOS-samba | `blue-centos-samba.pkr.hcl` | Samba |
 | mail | blue-ubuntu-email | `blue-ubuntu-email.pkr.hcl` | Postfix, Dovecot, Roundcube on Apache, rsyslog |
