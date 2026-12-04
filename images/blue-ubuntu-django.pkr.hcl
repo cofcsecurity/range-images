@@ -1,12 +1,7 @@
 /*
-WIP!!! THIS SERVER IS NOT CONFIGURED. WEB SERVICE IS NOT DEPLOYED.
-
-This is the core range webserver. The server is written in Django but should be updated to something more relavent.
-It is a simple unstyled html webserver that interacts with the databases on the range.
-
-CURRENTLY ONLY PULLS DATA FROM CENTOS MYSQL SERVER. WINDOWS MARIABD IS NOT CONFIGURED TO INTERACT. 
-THIS SHOULD BE UPDATED ASAP
-
+Web server for the cyber-range: nginx, gunicorn and Flask. cyber-range
+(provision/web.sh) installs the ACMEE site at build time. The name is kept so
+cyber-range's AMI lookup still finds it; the old Django app is no longer used.
 */
 source "amazon-ebs" "ubuntu-web" {
   ami_name              = "blue-ubuntu-django"
@@ -48,6 +43,6 @@ build {
   }
 
   provisioner "shell" {
-    script = "./scripts/blue_apache_install.sh"
+    script = "./scripts/blue_web_packages.sh"
   }
 }

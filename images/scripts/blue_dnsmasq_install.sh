@@ -10,7 +10,8 @@ echo "Installing dnsmasq..."
 
 sudo apt update
 
-sudo apt install dnsmasq -y
+# rsyslog: Debian 13 ships without it; cyber-range forwards syslog to Security Onion
+sudo apt install dnsmasq rsyslog -y
 
 # Dnsmasq configuration
 CONFIG="
